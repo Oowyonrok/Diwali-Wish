@@ -4,264 +4,275 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Diwali!</title>
+    
     <style>
+        /* Import a festive font */
+        @import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:wght@400;700&display=swap');
+
+        /* Basic setup */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #fff8e1; /* A light, festive color */
-            color: #4a2c2a; /* A dark brown color */
-            text-align: center;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            /* Festive dark background (Feature 8) */
+            background-color: #0f002b;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             padding: 20px;
+            box-sizing: border-box;
+            background-image: radial-gradient(circle, #300a4b, #200535, #10021f, #000000);
         }
 
+        /* Main container for responsiveness (Feature 10) */
         .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            overflow: hidden; 
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
         }
 
-        .diwali-image {
-            max-width: 100%; /* Makes the image responsive */
-            height: auto;
-            display: block;
-            margin: 0 auto; /* Centers the image */
-            border-top-left-radius: 15px; /* Match container border-radius */
-            border-top-right-radius: 15px; /* Match container border-radius */
-        }
-
-        .content {
-            padding: 30px;
-        }
-
+        /* Glowing headline (Feature 2) */
         h1 {
-            color: #ff6f00; /* A festive orange color */
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .hindi-wish {
-            font-size: 2.2em; /* Larger size for Hindi text */
-            color: #d84315; /* A deep orange/red */
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .message {
-            font-size: 1.2em;
-            line-height: 1.6;
-        }
-        
-        #recipientNameDisplay {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #c62828; /* A festive red */
-            margin: 15px 0;
-            min-height: 1.5em; /* Ensure space even if no name is entered yet */
-        }
-
-        .name-input-container {
+            font-family: 'Lobster', cursive;
+            font-size: 3rem;
+            color: #ffd700; /* Gold */
             margin-bottom: 20px;
+            /* Glowing animation */
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        /* Glowing animation keyframes */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ffc107, 0 0 40px #ffc107, 0 0 50px #ffc107;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #ff9800, 0 0 40px #ff9800, 0 0 50px #ff9800, 0 0 60px #ff9800;
+            }
+        }
+
+        /* The animated GIF (Feature 1 & 7) */
+        img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            border: 3px solid #ffd700;
+            margin: 0 auto 25px auto;
+            display: block;
+            box-shadow: 0 0 25px #ffc107;
+        }
+
+        /* Styling for the card */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card h2 {
+            color: #ffc107;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #eee;
+        }
+
+        /* Input and button group (Feature 3 & 4) */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
         }
 
         #nameInput {
-            padding: 10px;
-            border: 2px solid #ff6f00;
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ffd700;
             border-radius: 8px;
-            font-size: 1em;
-            width: 80%;
-            max-width: 300px;
-            text-align: center;
+            background: #fff;
+            color: #333;
+            font-size: 1rem;
         }
 
-        .from {
-            margin-top: 30px;
-            font-size: 1.1em;
-            font-style: italic;
+        #generateButton {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff9800; /* Festive orange */
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        #generateButton:hover {
+            background-color: #ffc107;
         }
 
-        /* --- NEW SHARE STYLES --- */
-        .share-container {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
+        /* Share section, hidden by default (Feature 11) */
+        #shareSection {
+            margin-top: 25px;
+            text-align: left;
+        }
+        #shareSection p {
+            margin: 0 0 8px 0;
+            font-weight: bold;
+            color: #ffc107;
         }
 
-        .share-container h3 {
-            font-size: 1.2em;
-            color: #4a2c2a;
+        #shareLink {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px dashed #ffd700;
+            background: rgba(0,0,0,0.2);
+            color: #fff;
+            border-radius: 5px;
             margin-bottom: 15px;
+            font-size: 0.9rem;
         }
-        
-        .share-buttons {
+
+        /* WhatsApp Share Button (Feature 5) */
+        .share-button {
             display: flex;
-            flex-wrap: wrap; /* Allow buttons to stack on small screens */
+            align-items: center;
             justify-content: center;
             gap: 10px;
-        }
-
-        .share-button {
-            display: inline-block;
-            padding: 10px 15px;
-            border-radius: 8px;
-            border: none;
-            font-size: 0.9em;
-            font-weight: bold;
-            color: #fff;
+            padding: 12px;
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
             text-decoration: none;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s;
+            font-size: 1rem;
         }
-        
         .share-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background-color: #1EBE57;
         }
 
-        #shareButton { background-color: #ff6f00; } /* Main Share */
-        #copyButton { background-color: #607d8b; } /* Copy */
-        #whatsappButton { background-color: #25d366; } /* WhatsApp */
-        #emailButton { background-color: #d93025; } /* Email */
+        .share-button svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
 
+        /* Responsive adjustments (Feature 10) */
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .card {
+                padding: 20px;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <div class="container">
         
-        <img src="https://image.pollinations.ai/prompt/Happy%20Diwali%20greeting%20card%20with%20fireworks%2C%20diyas%2C%20and%20floral%20decorations%2C%20text%20'Happy%20Diwali'%20in%20English%20and%20'शुभ%20दीपावली'%20in%20Hindi%2C%20dark%20blue%20background%2C%20festive%20and%20bright.?width=1024&height=1024&seed=5678" 
-             alt="Happy Diwali" 
-             class="diwali-image">
-
-        <div class="content">
+        <h1 id="greetingHeadline">Happy Diwali</h1>
+        
+        <img src="Diwali.gif">
+        
+        <div class="card">
+            <h2>Wishing you a bright and joyful Diwali!<br>
+            आपको दीपावली की हार्दिक शुभकामनाएँ।
+</h2>
+            <p>Enter your name to share your wishes:</p>
+            <p>share to 5 friends</p>
             
-            <div class="name-input-container">
-                <input type="text" id="nameInput" placeholder="Enter your name here">
-            </div>
-
-            <div id="recipientNameDisplay">
-                Dear Friend,
-            </div>
-
-            <h1>Happy Diwali!</h1>
-            
-            <div class="hindi-wish">
-                दीवाली की हार्दिक शुभकामनाएँ!
-            </div>
-
-            <p class="message">
-                Wishing you a festival of lights filled with joy, prosperity, and sparkling moments. May this Diwali bring happiness and good health to you and your family.
-            </p>
-
-            <div class="from">
-                Warmly,
-                <br>
-                <span id="senderName">[Your Name]</span>
-            </div>
-
-            <div class="share-container">
-                <h3>Share this Greeting!</h3>
-                <div class="share-buttons">
-                    
-                    <button id="shareButton" class="share-button">Share</button>
-                    
-                    <button id="copyButton" class="share-button">Copy Link</button>
-                    
-                    <button id="whatsappButton" class="share-button">Share on WhatsApp</button>
-                    
-                    <button id="emailButton" class="share-button">Share via Email</button>
-                </div>
-                <p style="font-size: 0.8em; color: #777; margin-top: 15px;">
-                    (Share buttons require this page to be hosted on a live website.)
-                </p>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Enter your name">
+                <button id="generateButton">OK</button>
             </div>
             
+            <div id="shareSection" style="display: none;">
+                <p>Your shareable link:</p>
+                <input type="text" id="shareLink" readonly>
+                
+                <a id="whatsappShare" href="#" target="_blank" class="share-button">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.06 21.94L7.32 20.59C8.77 21.39 10.37 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2ZM17.26 15.26C17.03 15.78 16.06 16.34 15.53 16.4C15.01 16.46 14.31 16.48 13.92 16.32C13.53 16.16 12.63 15.83 11.59 14.89C10.33 13.73 9.42 12.35 9.24 12.03C9.06 11.71 8.89 11.5 8.71 11.24C8.53 10.98 8.37 10.8 8.21 10.54C8.06 10.28 7.9 10.02 7.75 9.76C7.59 9.5 7.3 9.07 7.42 8.65C7.54 8.23 7.92 7.89 8.26 7.8C8.6 7.71 8.9 7.71 9.15 7.97C9.4 8.23 9.68 8.68 9.83 8.9C9.98 9.12 10.13 9.38 10.05 9.6C9.97 9.82 9.89 9.98 9.73 10.18C9.57 10.38 9.44 10.5 9.31 10.66C9.18 10.82 9.05 10.96 9.19 11.22C9.33 11.48 9.77 12.24 10.52 12.91C11.45 13.76 12.11 14.08 12.37 14.24C12.63 14.4 12.86 14.36 13.04 14.18C13.26 13.96 13.59 13.49 13.81 13.23C14.03 12.97 14.29 12.91 14.59 13.01C14.89 13.11 15.99 13.63 16.23 13.87C16.47 14.11 16.63 14.26 16.71 14.42C16.79 14.58 16.75 14.9 16.63 15.06C16.51 15.22 16.51 15.22 17.26 15.26Z"/>
+                    </svg>
+                    <span>Share on WhatsApp</span>
+                </a>
+            </div>
         </div>
     </div>
 
     <script>
-        // --- Name Input Script (from before) ---
-        const nameInput = document.getElementById('nameInput');
-        const recipientNameDisplay = document.getElementById('recipientNameDisplay');
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get all necessary elements from the DOM
+            const headline = document.getElementById('greetingHeadline');
+            const nameInput = document.getElementById('nameInput');
+            const generateButton = document.getElementById('generateButton');
+            const shareSection = document.getElementById('shareSection');
+            const shareLinkInput = document.getElementById('shareLink');
+            const whatsappShare = document.getElementById('whatsappShare');
 
-        nameInput.addEventListener('input', function() {
-            const enteredName = nameInput.value.trim();
-            if (enteredName) {
-                recipientNameDisplay.textContent = `Dear ${enteredName},`;
-            } else {
-                recipientNameDisplay.textContent = 'Dear Friend,'; // Default text
+            // --- Feature 2 & 6: Check for 'from' parameter on page load ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+
+            if (fromName) {
+                // If name exists in URL, update the headline
+                headline.textContent = `Happy Diwali from ${decodeURIComponent(fromName)}!`;
             }
-        });
 
-        // --- NEW SHARE SCRIPT ---
-
-        // Get elements for sharing
-        const shareButton = document.getElementById('shareButton');
-        const copyButton = document.getElementById('copyButton');
-        const whatsappButton = document.getElementById('whatsappButton');
-        const emailButton = document.getElementById('emailButton');
-        
-        // Get the sender's name from the HTML
-        const senderNameElement = document.getElementById('senderName');
-        const senderName = senderNameElement ? senderNameElement.textContent : 'A Friend';
-        
-        const shareTitle = 'A Diwali Greeting for You!';
-        
-        // This gets the page's current URL.
-        // This is why it MUST be hosted online.
-        const shareURL = window.location.href; 
-        
-        const shareText = `Happy Diwali! ${senderName} sent you a special greeting: ${shareURL}`;
-        const emailSubject = 'Happy Diwali!';
-
-        // 1. Web Share API Button
-        shareButton.addEventListener('click', async () => {
-            // Check if the Web Share API is supported
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: shareTitle,
-                        text: `Happy Diwali! ${senderName} sent you a special greeting:`,
-                        url: shareURL // The URL of the hosted page
-                    });
-                    console.log('Shared successfully');
-                } catch (error) {
-                    // This can happen if the user cancels the share
-                    console.error('Share failed:', error);
+            // --- Feature 4: Generate button click listener ---
+            generateButton.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                if (name === '') {
+                    alert('Please enter your name!');
+                    return;
                 }
-            } else {
-                // Fallback for local files or unsupported browsers
-                alert('Native sharing is not supported.\n\nThis feature works best on a mobile phone or a supported browser (like Chrome) once the page is hosted on a live website (HTTPS).');
-            }
-        });
 
-        // 2. Copy Link Button
-        copyButton.addEventListener('click', () => {
-            // Check if the Clipboard API is supported
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(shareURL).then(() => {
-                    alert('Link copied to clipboard!');
-                }).catch(err => {
-                    alert('Could not copy link.\n\nThis may be because the page is not on a secure (HTTPS) connection or you are running it as a local file.');
-                });
-            } else {
-                alert('Clipboard access is not supported. Please copy the URL from your address bar.');
-            }
-        });
+                // Construct the shareable URL
+                const baseUrl = window.location.origin + window.location.pathname;
+                const generatedUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                
+                // --- Feature 4: Show the generated link ---
+                shareLinkInput.value = generatedUrl;
+                
+                // --- Feature 11: Show the hidden share section ---
+                shareSection.style.display = 'block';
 
-        // 3. WhatsApp Button
-        whatsappButton.addEventListener('click', () => {
-            const whatsappURL = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-            window.open(whatsappURL, '_blank');
-        });
+                const shareText = `Wishing you a Happy Diwali! ✨ Greetings from ${name}`;
+                const encodedShareText = encodeURIComponent(shareText);
+                const encodedUrl = encodeURIComponent(generatedUrl);
 
-        // 4. Email Button
-        emailButton.addEventListener('click', () => {
-            const emailLink = `mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(shareText)}`;
-            window.location.href = emailLink;
+                // --- Feature 5: Setup Share Button (WhatsApp / Navigator.share) ---
+                if (navigator.share) {
+                    // Use modern Web Share API (mostly on mobile)
+                    whatsappShare.href = '#'; // Prevent default link behavior
+                    whatsappShare.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        navigator.share({
+                            title: 'Happy Diwali!',
+                            text: `${shareText}`,
+                            url: generatedUrl
+                        }).catch(err => console.error('Error sharing:', err));
+                    });
+                } else {
+                    // Fallback to WhatsApp web link (desktop)
+                    whatsappShare.href = `https://api.whatsapp.com/send?text=${encodedShareText} %0A%0A${encodedUrl}`;
+                }
+            });
         });
-
     </script>
 
 </body>
